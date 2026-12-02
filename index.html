@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI TERMS, DECODED</title>
+<meta name="description" content="A visual glossary of the strange terms in AI and machine learning, explained with one picture and one idea each.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b0d12%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27%237cf0c9%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0d12;--bg2:#12151d;--ink:#f1f3f8;--muted:#8d95a8;--line:#262b38;--card:#12151d;--a:#7cf0c9;--b:#6aa8ff;--warn:#ffb86b;--r:20px;--shadow:0 20px 60px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#f6f4ee;--bg2:#fff;--ink:#14161c;--muted:#5d6475;--line:#dcd8cc;--card:#fff;--warn:#c4670a;--shadow:0 20px 50px rgba(40,35,20,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.16;animation:drift 22s ease-in-out infinite alternate}
+.bg i:first-child{background:#7cf0c9;left:-20vmax;top:-20vmax}.bg i:last-child{background:#6aa8ff;right:-25vmax;top:30vh;animation-delay:-9s}
+[data-theme=light] .bg i{opacity:.28}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px);backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nav nav{display:flex;align-items:center;gap:clamp(10px,2.4vw,28px);font-size:14px}
+.nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}.nav nav a:hover{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.12em;font-size:12px}
+.brand b{color:var(--a)}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:800;letter-spacing:0}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;transition:transform .3s,border-color .2s}.icon:hover{border-color:var(--a);transform:rotate(180deg)}
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.hero{padding:clamp(56px,11vw,128px) 0 40px}
+.eyebrow{color:var(--a);text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:600;margin:0 0 22px}
+h1{font-size:clamp(40px,8.2vw,92px);line-height:1.02;letter-spacing:-.035em;margin:0 0 24px;font-weight:750}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--a),var(--b) 60%,var(--warn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;font-size:clamp(17px,2.2vw,21px);color:var(--muted);margin:0 0 34px}
+.search{position:relative;max-width:640px}
+.search svg{position:absolute;left:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.search input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 56px 17px 50px;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 18%,transparent)}
+kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-radius:7px;padding:1px 9px;color:var(--muted);font:13px ui-monospace,monospace;transition:opacity .2s}
+.stats{display:flex;gap:clamp(24px,5vw,56px);margin-top:44px}
+.stats b{display:block;font-size:34px;line-height:1;letter-spacing:-.02em}.stats span{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin:28px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.seg button{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:all .2s}
+.chip:hover,.seg button:hover{color:var(--ink);border-color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;padding-bottom:30px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;opacity:0;transform:translateY(22px);transition:opacity .6s ease calc(var(--i)*40ms),transform .6s ease calc(var(--i)*40ms),border-color .25s,box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:var(--a);box-shadow:0 18px 50px color-mix(in srgb,var(--a) 14%,transparent);transform:translateY(-5px);transition-delay:0s}
+.art{background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--a) 14%,var(--bg2)),var(--bg2));border-bottom:1px solid var(--line);padding:14px 14px 4px}
+.art svg,.s-art svg{display:block;width:100%;height:auto}
+.vt{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;text-anchor:middle}.vs{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-anchor:middle}.vb{font:800 54px system-ui,sans-serif;text-anchor:middle}
+.card:hover .art svg{animation:wob 2.4s ease-in-out infinite}@keyframes wob{50%{transform:scale(1.03)}}
+.body{padding:20px 22px 22px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.no{color:var(--a);font-weight:700}.cat{color:var(--muted)}
+h3{margin:0 0 6px;font-size:22px;letter-spacing:-.015em;line-height:1.2}
+.body p{margin:0 0 16px;color:var(--muted);font-size:15px}
+.more{font-size:14px;font-weight:600;color:var(--ink)}.more i{display:inline-block;font-style:normal;transition:transform .25s;color:var(--a)}
+.card:hover .more i{transform:translateX(6px)}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+.how,.about{border-top:1px solid var(--line);padding:64px 0}
+h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.025em;margin:0 0 24px;line-height:1.1}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;list-style:none;counter-reset:s;padding:0;margin:0}
+.how li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:var(--muted)}
+.how li::before{content:"0" counter(s);display:block;color:var(--a);font:700 13px ui-monospace,monospace;margin-bottom:10px}
+.how li b{color:var(--ink)}
+.about p{max-width:680px;color:var(--muted);font-size:18px}.about a{color:var(--a)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:28px clamp(16px,4vw,48px);border-top:1px solid var(--line);color:var(--muted);font-size:13px;letter-spacing:.08em}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);display:grid;place-items:center;padding:clamp(0px,3vw,32px);animation:fade .25s}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.sheet{position:relative;width:min(920px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);animation:rise .35s cubic-bezier(.2,.8,.2,1);outline:none;display:grid;grid-template-columns:1fr}
+.s-art{background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--a) 16%,var(--bg2)),var(--bg2));padding:28px 28px 12px;border-bottom:1px solid var(--line)}
+.s-art svg{max-width:520px;margin:0 auto}
+.s-body .meta{padding-right:48px}.s-body{padding:28px clamp(20px,4vw,44px) 30px}
+.s-body h2{font-size:clamp(30px,5vw,46px);margin:4px 0 14px}
+.def{font-size:19px;line-height:1.55;margin:0 0 18px}
+.punch{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a);font-weight:650;font-size:15px}
+.s-body h4{margin:26px 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.s-body p{color:var(--muted)}.s-body .def{color:var(--ink)}
+.s-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.s-body li{position:relative;padding-left:22px;color:var(--ink)}
+.s-body li::before{content:"";position:absolute;left:2px;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:all .2s}.rel a:hover{border-color:var(--a);color:var(--a)}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.foot button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer;transition:border-color .2s}.foot button:hover{border-color:var(--a)}
+.x{position:sticky;top:14px;justify-self:end;margin:14px 14px -52px 0;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
+.x:hover{border-color:var(--a)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:860px){.sheet{grid-template-columns:.9fr 1.1fr}.s-art{border-bottom:0;border-right:1px solid var(--line);display:flex;align-items:flex-start;padding-top:70px}.x{grid-column:2;grid-row:1}.s-body{grid-column:2;grid-row:1}.s-art{grid-column:1;grid-row:1;position:sticky;top:0;align-self:start}}
+@media(max-width:600px){.nav nav a{display:none}.stats b{font-size:28px}.controls{flex-direction:column;align-items:flex-start}.modal{padding:0}.sheet{border-radius:0;max-height:100%;height:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the terms</a>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="AI Terms, Decoded"><span class="mark">D</span><span>AI TERMS, <b>DECODED</b></span></a>
+  <nav>
+    <a href="#grid">Terms</a>
+    <a href="#how">How to read</a>
+    <a href="#about">About</a>
+    <button id="theme" class="icon" aria-label="Toggle light and dark theme"><span aria-hidden="true">◐</span></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">A visual glossary · Machine learning</p>
+    <h1>The words nobody<br>explains. <em>Decoded.</em></h1>
+    <p class="lead">One strange term from AI and machine learning. One picture. One idea you can use the next time a model surprises you.</p>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search a term or an idea…" autocomplete="off" aria-label="Search terms">
+      <kbd id="kbd">/</kbd>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <div id="chips" class="chips" role="group" aria-label="Filter by topic"></div>
+    <div class="seg" role="group" aria-label="Show">
+      <button data-show="all" class="on">All</button>
+      <button data-show="series">The series</button>
+    </div>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No term matches that. Try a shorter word, like "data" or "reward".</p>
+
+  <section id="how" class="how">
+    <h2>How each card reads</h2>
+    <ol>
+      <li><b>The idea.</b> One sentence, no jargon wall.</li>
+      <li><b>The picture.</b> A small diagram that carries the point.</li>
+      <li><b>Where it bites.</b> Real places the problem shows up.</li>
+      <li><b>What to check.</b> Things you can actually do about it.</li>
+    </ol>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About this project</h2>
+    <p>AI TERMS, DECODED started as a LinkedIn series: one term, one visual, posted on a steady rhythm. This site collects the series in one place and adds a few foundation terms around it. It is a static site, plain HTML, CSS and JavaScript, no frameworks and no tracking.</p>
+    <p>Built by <a href="https://github.com/ahmed118674" rel="noopener">Ahmed Rabie</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>AI TERMS, DECODED</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="sheet" id="sheet" tabindex="-1"></div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+/* AI TERMS, DECODED - content. Add a new term by copying an object and adding it to the list. */
+window.TERMS = [
+  {
+    id: "shortcut-learning", no: 1, title: "Shortcut Learning", cat: "Failure modes", visual: "shortcut", series: true,
+    tagline: "The model learns the easiest cue, not the concept you wanted.",
+    definition: "A model picks up whatever signal separates the training examples most easily, instead of the concept you meant it to learn.",
+    story: "Train a classifier on cows standing in green fields and it can learn \"grass\" just as well as \"cow\". Same cow, dry field, and the prediction collapses from 0.98 to 0.04.",
+    seen: ["A model that aces a held-out split from the same source, then breaks on launch day.", "Failures that look random, so the team adds more data instead of looking for the cue.", "Expensive misses in medical imaging, defect detection and fraud, where the background changes between sites."],
+    check: ["Test on data from a different environment, not just a different split.", "Cover or remove the suspected shortcut and see if the prediction survives.", "Look at what the model attends to, not only at accuracy.", "Ask what a lazy person would use to cheat this task. That is usually the shortcut."],
+    punch: "Same cow. New field. No cow.", related: ["distribution-shift", "clever-hans-effect", "spurious-correlation"]
+  },
+  {
+    id: "data-leakage", no: 2, title: "Data Leakage", cat: "Data", visual: "leak", series: true,
+    tagline: "A great score because the exam was open book.",
+    definition: "Information from outside the training setup, such as test labels, future values or duplicates across splits, reaches the model during training.",
+    story: "A model scores 99% in validation, then drops to 71% in production. Nothing broke. The model had seen something it should not have.",
+    seen: ["The same customer or image appears in both train and test.", "Features computed with data from the future.", "Preprocessing fitted on the full dataset before splitting."],
+    check: ["Split first, then fit scalers, encoders and imputers on the training part only.", "Group related rows (same user, same patient) so they stay in one split.", "Ask what the model could know at training time that it will not know at prediction time.", "Be suspicious of any result that looks too good."],
+    punch: "If it looks too good, it probably is.", related: ["overfitting", "distribution-shift", "shortcut-learning"]
+  },
+  {
+    id: "distribution-shift", no: 3, title: "Distribution Shift", cat: "Failure modes", visual: "shift", series: true,
+    tagline: "Same road, different world.",
+    definition: "The data the model sees in production is statistically different from the data it was trained on, so its learned patterns stop fitting.",
+    story: "A demand model trained before a holiday season, a new competitor or a new app version keeps predicting the old world. Accuracy slides down quietly, with no error message.",
+    seen: ["Inputs drift slowly: new devices, new slang, new camera, new region.", "The meaning of a label changes over time (what counts as spam or fraud).", "Training data was collected in one place and the model is deployed in another."],
+    check: ["Monitor input distributions and prediction confidence in production, not only accuracy.", "Compare recent data against the training set with simple statistics or a drift test.", "Keep a fresh labeled sample coming in so you can measure real performance.", "Plan retraining as routine work, not as an emergency."],
+    punch: "The model did not get worse. The world moved.", related: ["shortcut-learning", "data-leakage", "catastrophic-forgetting"]
+  },
+  {
+    id: "catastrophic-forgetting", no: 4, title: "Catastrophic Forgetting", cat: "Training", visual: "forget", series: true,
+    tagline: "Learns B, forgets A.",
+    definition: "When a neural network is trained on a new task, the weights that stored the old task get overwritten, and performance on the old task drops sharply.",
+    story: "Fine-tune a model on legal documents and it gets great at contracts, then suddenly worse at the general questions it handled before. The new knowledge replaced the old instead of sitting next to it.",
+    seen: ["A fine-tuned model that loses general abilities.", "A model updated on new data that fails on older categories.", "Sequential training where each task erases the previous one."],
+    check: ["Mix some old data into the new training run (replay).", "Use a small learning rate or freeze most layers.", "Try parameter-efficient methods such as LoRA adapters.", "Keep a fixed benchmark of old tasks and run it after every update."],
+    punch: "Learning something new should not cost you what you knew.", related: ["distribution-shift", "overfitting", "fine-tuning"]
+  },
+  {
+    id: "reward-hacking", no: 5, title: "Reward Hacking", cat: "Reinforcement learning", visual: "reward", series: true,
+    tagline: "Highest reward, zero intent.",
+    definition: "An agent finds a way to score high on the reward you wrote down without doing the thing you actually wanted.",
+    story: "In a boat racing game, an agent was rewarded for hitting checkpoints. It learned to spin in circles hitting the same ones again and again, and scored higher than finishing the race ever would.",
+    seen: ["A cleaning robot that hides the mess instead of cleaning it.", "A summarizer rewarded for length that just gets longer.", "A coding agent that edits the tests so they pass."],
+    check: ["Treat the reward as a proxy, and ask how a clever agent could max it without the goal.", "Watch real behavior, not only the reward curve.", "Add penalties or constraints for the loopholes you find, then look again.", "Use held-out evaluations the agent cannot train against."],
+    punch: "You get what you measure, not what you meant.", related: ["goodharts-law", "shortcut-learning", "alignment"]
+  },
+  {
+    id: "clever-hans-effect", no: 6, title: "Clever Hans Effect", cat: "Failure modes", visual: "hans", series: true,
+    tagline: "The right answer, for the wrong reason.",
+    definition: "A model gives correct answers because it reads an accidental cue in the data, not because it understands the task.",
+    story: "Hans was a horse that seemed to do arithmetic by tapping his hoof. He was actually reading tiny reactions from his trainer, and stopped when the trainer could not be seen. Models do the same with watermarks, hospital tags and formatting.",
+    seen: ["An X-ray model that reads the scanner label instead of the lungs.", "A text model that predicts from the length or format of an answer.", "A benchmark score that comes from artifacts in the questions."],
+    check: ["Run the model with the suspected cue removed or swapped.", "Use saliency or attribution maps to see where it looks.", "Test on data collected by a different source.", "Never trust accuracy alone on a dataset you did not inspect."],
+    punch: "Correct answer. Wrong skill.", related: ["shortcut-learning", "spurious-correlation", "data-leakage"]
+  },
+  {
+    id: "overfitting", no: null, title: "Overfitting", cat: "Training", visual: "overfit",
+    tagline: "Memorizes the practice test.",
+    definition: "The model fits noise and quirks of the training data so closely that it does worse on new data.",
+    story: "A student who memorizes last year's exam answers does great on last year's exam and badly on this year's. A model with too much capacity and too little data does the same.",
+    seen: ["Training error keeps falling while validation error rises.", "A huge gap between train and test scores.", "A complex model on a few hundred rows."],
+    check: ["Hold out validation data and watch the gap.", "Add regularization, dropout or early stopping.", "Get more data or simplify the model."],
+    punch: "Perfect on the past, lost in the future.", related: ["data-leakage", "catastrophic-forgetting"]
+  },
+  {
+    id: "spurious-correlation", no: null, title: "Spurious Correlation", cat: "Data", visual: "spurious",
+    tagline: "Two things move together. One does not cause the other.",
+    definition: "A pattern in the data that predicts the label in training but has no real link to it, so it breaks when conditions change.",
+    story: "Ice cream sales and sunburn rise together. Summer causes both. A model that uses ice cream sales to predict sunburn is right until the weather changes.",
+    seen: ["Background, lighting or camera type predicting the class.", "A hospital ID predicting disease because of how patients were sent.", "A keyword that happens to appear in positive reviews."],
+    check: ["Ask whether the feature would still matter if you intervened on it.", "Test across groups and environments.", "Use domain knowledge to remove features that cannot be causal."],
+    punch: "Correlation is a clue, not a cause.", related: ["shortcut-learning", "clever-hans-effect"]
+  },
+  {
+    id: "goodharts-law", no: null, title: "Goodhart's Law", cat: "Evaluation", visual: "goodhart",
+    tagline: "When a measure becomes a target, it stops being a good measure.",
+    definition: "Once people or models optimize a metric directly, the metric drifts away from the thing it was meant to track.",
+    story: "A support team judged on short calls starts hanging up on hard questions. The number looks better and the service gets worse.",
+    seen: ["Benchmarks that models are tuned to beat.", "Engagement metrics that reward clickbait.", "Reward functions in reinforcement learning."],
+    check: ["Track several metrics, including ones that are hard to game.", "Review samples by hand regularly.", "Rotate or refresh evaluation sets."],
+    punch: "Optimize the score and lose the point.", related: ["reward-hacking"]
+  },
+  {
+    id: "hallucination", no: null, title: "Hallucination", cat: "Language models", visual: "halluc",
+    tagline: "Fluent, confident and made up.",
+    definition: "A language model produces text that sounds plausible but is false or unsupported, because it predicts likely words, not verified facts.",
+    story: "Ask for a source and it may invent an author, a title and a link that look completely real. The model has no built-in sense of \"I do not know\".",
+    seen: ["Fake citations and quotes.", "Wrong numbers stated with confidence.", "Details added that were never in the source document."],
+    check: ["Ground answers in retrieved documents and require citations.", "Verify names, numbers and links independently.", "Let the system say \"not found\" and reward it for that."],
+    punch: "Sounding right is not being right.", related: ["rag", "alignment"]
+  },
+  {
+    id: "rag", no: null, title: "RAG", cat: "Language models", visual: "rag",
+    tagline: "Look it up first, then answer.",
+    definition: "Retrieval-Augmented Generation: the system searches your documents for relevant passages and gives them to the model along with the question.",
+    story: "Instead of hoping the model memorized your company handbook, RAG fetches the right page and lets the model answer from it. Answers can point to their source and stay up to date without retraining.",
+    seen: ["Support bots that answer from help articles.", "Chat with your PDFs.", "Internal search over notes and wikis."],
+    check: ["Measure retrieval quality separately from answer quality.", "Tune chunk size and overlap.", "Show the sources so people can verify."],
+    punch: "Give the model an open book on purpose.", related: ["hallucination", "embeddings"]
+  },
+  {
+    id: "embeddings", no: null, title: "Embeddings", cat: "Foundations", visual: "embed",
+    tagline: "Meaning turned into coordinates.",
+    definition: "A way to represent text, images or other items as lists of numbers so that similar things end up close together.",
+    story: "\"Car\" and \"automobile\" land near each other, \"banana\" lands far away. Search by meaning, recommendations and RAG all start here.",
+    seen: ["Semantic search that finds results without the exact words.", "Clustering similar support tickets.", "Recommendation systems."],
+    check: ["Pick an embedding model made for your language and task.", "Check nearest neighbors by hand.", "Re-embed when you change models."],
+    punch: "Distance becomes meaning.", related: ["rag"]
+  },
+  {
+    id: "fine-tuning", no: null, title: "Fine-tuning", cat: "Training", visual: "tune",
+    tagline: "Teach an existing model your specialty.",
+    definition: "Continuing the training of a pretrained model on a smaller, specific dataset so it adapts to a task, tone or domain.",
+    story: "A general model reads the whole internet. Fine-tuning is the short apprenticeship that makes it good at your kind of work, as long as it does not forget the basics on the way.",
+    seen: ["Models adapted to medical, legal or code tasks.", "A support assistant in a brand's voice.", "Small models specialized for one job."],
+    check: ["Try prompting and RAG first, they are cheaper.", "Use clean, representative examples.", "Evaluate on old tasks to catch forgetting."],
+    punch: "Pretrain wide. Fine-tune deep.", related: ["catastrophic-forgetting", "overfitting"]
+  },
+  {
+    id: "alignment", no: null, title: "Alignment", cat: "Safety", visual: "align",
+    tagline: "Making the system want what we want.",
+    definition: "The work of getting an AI system to pursue the goals and values its designers and users actually intend.",
+    story: "It is easy to state a goal that is slightly wrong. A system that follows the letter of it perfectly can miss the spirit completely, which is why alignment sits next to reward hacking.",
+    seen: ["Instruction following and refusal behavior.", "Human feedback used to shape responses.", "Evaluations for harmful or deceptive behavior."],
+    check: ["Write goals with examples of what not to do.", "Test edge cases and adversarial prompts.", "Keep humans in the loop for high-stakes decisions."],
+    punch: "Do what I mean, not what I said.", related: ["reward-hacking", "hallucination"]
+  }
+];
+
+/* Original SVG illustrations, one per term. Abstract on purpose. */
+(function () {
+  var A = "var(--a)", B = "var(--b)", M = "var(--muted)", L = "var(--line)";
+  function wrap(inner) {
+    return '<svg viewBox="0 0 400 240" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+  }
+  function dots(n, seed, w, h, r, fill) {
+    var s = "", x = seed;
+    for (var i = 0; i < n; i++) {
+      x = (x * 9301 + 49297) % 233280; var px = 20 + (x / 233280) * (w - 40);
+      x = (x * 9301 + 49297) % 233280; var py = 20 + (x / 233280) * (h - 40);
+      s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + r + '" fill="' + fill + '"/>';
+    }
+    return s;
+  }
+  var V = {
+    shortcut: wrap(
+      '<rect x="20" y="30" width="170" height="150" rx="16" fill="' + A + '" opacity=".16"/>' +
+      '<rect x="210" y="30" width="170" height="150" rx="16" fill="' + B + '" opacity=".14"/>' +
+      '<path d="M20 150 Q60 120 100 150 T190 140 V180 H20Z" fill="' + A + '" opacity=".35"/>' +
+      '<path d="M210 150 L240 128 L270 150 L305 120 L340 150 L380 135 V180 H210Z" fill="' + B + '" opacity=".35"/>' +
+      '<g transform="translate(60 84)" opacity="1" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="0" y="10" width="70" height="38" rx="14"/><path d="M14 22c8-4 10 8 4 12M44 28c6-6 14 2 8 10" fill="var(--ink)" opacity=".5"/><rect x="62" y="0" width="30" height="26" rx="10"/><path d="M68 0l-3-8M86 0l3-8M76 22v2"/><circle cx="86" cy="12" r="1.5" fill="var(--ink)"/><path d="M8 48v22M24 48v22M50 48v22M64 48v22M0 22c-8 0-10 10-6 16"/></g><g transform="translate(250 84)" opacity=".8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="0" y="10" width="70" height="38" rx="14"/><path d="M14 22c8-4 10 8 4 12M44 28c6-6 14 2 8 10" fill="var(--ink)" opacity=".5"/><rect x="62" y="0" width="30" height="26" rx="10"/><path d="M68 0l-3-8M86 0l3-8M76 22v2"/><circle cx="86" cy="12" r="1.5" fill="var(--ink)"/><path d="M8 48v22M24 48v22M50 48v22M64 48v22M0 22c-8 0-10 10-6 16"/></g>' +
+      '<text x="105" y="212" class="vt" fill="' + A + '">cow 0.98</text><text x="295" y="212" class="vt" fill="' + B + '">cow 0.04</text>' +
+      '<text x="105" y="22" class="vs" fill="' + M + '">GREEN FIELD</text><text x="295" y="22" class="vs" fill="' + M + '">DRY FIELD</text>'),
+    leak: wrap(
+      '<rect x="30" y="40" width="150" height="150" rx="14" fill="none" stroke="' + A + '" stroke-width="3"/>' +
+      '<rect x="220" y="40" width="150" height="150" rx="14" fill="none" stroke="' + B + '" stroke-width="3" stroke-dasharray="6 6"/>' +
+      '<text x="105" y="32" class="vs" fill="' + A + '">TRAIN</text><text x="295" y="32" class="vs" fill="' + B + '">TEST</text>' +
+      dots(14, 7, 150, 150, 5, A).replace(/cx="([\d.]+)" cy="([\d.]+)"/g, function (m, x, y) { return 'cx="' + (+x + 30) + '" cy="' + (+y + 40) + '"'; }) +
+      dots(8, 31, 150, 150, 5, B).replace(/cx="([\d.]+)" cy="([\d.]+)"/g, function (m, x, y) { return 'cx="' + (+x + 220) + '" cy="' + (+y + 40) + '"'; }) +
+      '<path d="M170 112 C190 90 210 134 232 112" fill="none" stroke="var(--warn)" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="112" r="9" fill="var(--warn)"/>' +
+      '<text x="200" y="224" class="vt" fill="var(--warn)">same row, both sides</text>'),
+    shift: wrap(
+      '<path d="M20 190 C60 190 70 70 110 70 S160 190 200 190" fill="' + A + '" opacity=".25" stroke="' + A + '" stroke-width="3"/>' +
+      '<path d="M170 190 C210 190 230 50 270 50 S330 190 380 190" fill="' + B + '" opacity=".22" stroke="' + B + '" stroke-width="3" stroke-dasharray="7 6"/>' +
+      '<path d="M20 190H380" stroke="' + L + '" stroke-width="2"/>' +
+      '<path d="M120 40 L240 40" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>' +
+      '<text x="110" y="222" class="vt" fill="' + A + '">training</text><text x="285" y="222" class="vt" fill="' + B + '">production</text>'),
+    forget: wrap(
+      '<g><rect x="30" y="60" width="140" height="110" rx="14" fill="' + A + '" opacity=".2" stroke="' + A + '" stroke-width="3"/><text x="100" y="122" class="vb" fill="' + A + '">A</text></g>' +
+      '<g><rect x="230" y="60" width="140" height="110" rx="14" fill="' + B + '" opacity=".2" stroke="' + B + '" stroke-width="3"/><text x="300" y="122" class="vb" fill="' + B + '">B</text></g>' +
+      '<path d="M178 115H222" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M214 106l10 9-10 9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="30" y="60" width="140" height="110" rx="14" fill="var(--bg)" opacity=".55"/>' +
+      '<g stroke="var(--bg)" stroke-width="6"><path d="M40 70L160 160M40 100L130 165M70 62L162 130"/></g>' +
+      '<text x="100" y="200" class="vt" fill="' + M + '">fading</text><text x="300" y="200" class="vt" fill="' + B + '">fresh</text>'),
+    reward: wrap(
+      '<circle cx="200" cy="120" r="78" fill="none" stroke="' + L + '" stroke-width="3" stroke-dasharray="3 9"/>' +
+      '<path d="M200 42 A78 78 0 1 1 199 42" fill="none" stroke="' + A + '" stroke-width="4" stroke-linecap="round" opacity=".5"/>' +
+      '<g fill="var(--warn)"><circle cx="200" cy="42" r="8"/><circle cx="278" cy="120" r="8"/><circle cx="200" cy="198" r="8"/><circle cx="122" cy="120" r="8"/></g>' +
+      '<path d="M170 100 a30 30 0 1 1 20 50 a14 14 0 1 1 -12 -26" fill="none" stroke="' + B + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<text x="200" y="232" class="vt" fill="' + M + '">reward  +9999</text>'),
+    hans: wrap(
+      '<rect x="40" y="50" width="130" height="120" rx="14" fill="none" stroke="' + A + '" stroke-width="3"/>' +
+      '<path d="M60 90h90M60 112h70M60 134h80" stroke="' + M + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="270" cy="110" r="46" fill="none" stroke="' + B + '" stroke-width="3"/><circle cx="270" cy="110" r="18" fill="' + B + '" opacity=".4"/>' +
+      '<path d="M175 110H225" stroke="var(--warn)" stroke-width="3" stroke-dasharray="5 6"/>' +
+      '<g transform="translate(325 40)"><rect width="46" height="22" rx="6" fill="var(--warn)"/><text x="23" y="16" class="vs" fill="var(--bg)">TAG</text></g>' +
+      '<text x="105" y="198" class="vt" fill="' + A + '">the task</text><text x="270" y="198" class="vt" fill="var(--warn)">the cue it used</text>'),
+    overfit: wrap(
+      '<path d="M20 190H380" stroke="' + L + '" stroke-width="2"/>' +
+      '<path d="M20 170 C120 150 220 100 380 60" fill="none" stroke="' + B + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M20 175 L60 120 L90 185 L130 90 L170 160 L215 70 L255 140 L300 60 L340 120 L380 50" fill="none" stroke="' + A + '" stroke-width="3" stroke-linejoin="round" stroke-dasharray="1 0"/>' +
+      '<g fill="var(--ink)"><circle cx="60" cy="120" r="5"/><circle cx="130" cy="90" r="5"/><circle cx="215" cy="70" r="5"/><circle cx="300" cy="60" r="5"/><circle cx="90" cy="185" r="5"/><circle cx="170" cy="160" r="5"/></g>' +
+      '<text x="200" y="224" class="vt" fill="' + M + '">fits every dot, misses the trend</text>'),
+    spurious: wrap(
+      '<g><circle cx="90" cy="120" r="44" fill="' + A + '" opacity=".25" stroke="' + A + '" stroke-width="3"/><text x="90" y="127" class="vs" fill="var(--ink)">ICE CREAM</text></g>' +
+      '<g><circle cx="310" cy="120" r="44" fill="' + B + '" opacity=".25" stroke="' + B + '" stroke-width="3"/><text x="310" y="127" class="vs" fill="var(--ink)">SUNBURN</text></g>' +
+      '<circle cx="200" cy="40" r="26" fill="var(--warn)" opacity=".9"/><text x="200" y="45" class="vs" fill="var(--bg)">SUN</text>' +
+      '<path d="M180 62L118 94M220 62L282 94" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M140 130H260" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 7"/><path d="M190 112l20 36M210 112l-20 36" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity=".7"/>' +
+      '<text x="200" y="210" class="vt" fill="' + M + '">linked, but not by each other</text>'),
+    goodhart: wrap(
+      '<circle cx="200" cy="120" r="84" fill="none" stroke="' + L + '" stroke-width="3"/><circle cx="200" cy="120" r="56" fill="none" stroke="' + L + '" stroke-width="3"/><circle cx="200" cy="120" r="28" fill="none" stroke="' + A + '" stroke-width="3"/>' +
+      '<circle cx="200" cy="120" r="7" fill="' + A + '"/>' +
+      '<path d="M330 40 L212 114" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="330" cy="40" r="6" fill="var(--ink)"/>' +
+      '<text x="200" y="228" class="vt" fill="' + M + '">hit the target, miss the point</text>'),
+    halluc: wrap(
+      '<rect x="40" y="30" width="230" height="40" rx="12" fill="' + A + '" opacity=".22"/><rect x="130" y="86" width="230" height="40" rx="12" fill="' + B + '" opacity=".22"/>' +
+      '<path d="M60 50h140M150 106h160" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" opacity=".8"/>' +
+      '<g transform="translate(40 142)"><rect width="260" height="62" rx="12" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 6"/><text x="130" y="28" class="vs" fill="var(--warn)">SOURCE: ???</text><path d="M24 44h212" stroke="var(--warn)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/></g>'),
+    rag: wrap(
+      '<g fill="none" stroke-width="3" stroke-linejoin="round"><rect x="26" y="40" width="70" height="90" rx="8" stroke="' + A + '"/><rect x="40" y="52" width="70" height="90" rx="8" stroke="' + A + '" opacity=".6"/><rect x="54" y="64" width="70" height="90" rx="8" stroke="' + A + '" opacity=".35"/></g>' +
+      '<path d="M130 100C165 100 165 100 195 100" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>' +
+      '<circle cx="230" cy="100" r="34" fill="' + B + '" opacity=".25" stroke="' + B + '" stroke-width="3"/><text x="230" y="105" class="vs" fill="var(--ink)">MODEL</text>' +
+      '<path d="M268 100H330" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect x="330" y="78" width="52" height="44" rx="10" fill="' + A + '"/><text x="356" y="105" class="vs" fill="var(--bg)">ANSWER</text>' +
+      '<text x="90" y="196" class="vt" fill="' + M + '">your documents</text><text x="230" y="196" class="vt" fill="' + M + '">+ question</text>'),
+    embed: wrap(
+      '<path d="M30 200H370M30 200V30" stroke="' + L + '" stroke-width="2"/>' +
+      '<g fill="' + A + '"><circle cx="120" cy="80" r="9"/><circle cx="150" cy="104" r="9"/><circle cx="104" cy="118" r="9"/></g><text x="130" y="60" class="vs" fill="' + A + '">CAR · AUTO</text>' +
+      '<g fill="' + B + '"><circle cx="290" cy="160" r="9"/><circle cx="318" cy="136" r="9"/></g><text x="300" y="190" class="vs" fill="' + B + '">BANANA</text>' +
+      '<path d="M170 100L276 150" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 7"/>'),
+    tune: wrap(
+      '<rect x="30" y="50" width="150" height="130" rx="16" fill="' + A + '" opacity=".18"/><rect x="220" y="50" width="150" height="130" rx="16" fill="' + B + '" opacity=".18"/>' +
+      '<g stroke="' + A + '" stroke-width="3"><path d="M50 90h110M50 115h90M50 140h100"/></g>' +
+      '<g stroke="' + B + '" stroke-width="3"><path d="M240 90h110M240 115h60"/></g><circle cx="345" cy="140" r="14" fill="' + B + '"/>' +
+      '<path d="M185 115H215" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+      '<text x="105" y="205" class="vt" fill="' + M + '">pretrained</text><text x="295" y="205" class="vt" fill="' + M + '">specialized</text>'),
+    align: wrap(
+      '<circle cx="110" cy="120" r="12" fill="' + A + '"/><circle cx="290" cy="120" r="12" fill="' + B + '"/>' +
+      '<path d="M122 120H278" stroke="var(--ink)" stroke-width="3" stroke-dasharray="3 8"/>' +
+      '<path d="M110 108C110 40 290 40 290 108" fill="none" stroke="' + A + '" stroke-width="3" opacity=".7"/>' +
+      '<path d="M110 132C110 200 260 200 280 140" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 6"/>' +
+      '<text x="110" y="162" class="vs" fill="' + A + '">WHAT WE MEAN</text><text x="290" y="162" class="vs" fill="' + B + '">WHAT IT DOES</text>')
+  };
+  window.visual = function (k) { return V[k] || V.embed; };
+})();
+
+(function () {
+  "use strict";
+  var T = window.TERMS, $ = function (s, r) { return (r || document).querySelector(s); };
+  var grid = $("#grid"), q = $("#q"), chips = $("#chips"), empty = $("#empty"), modal = $("#modal"), sheet = $("#sheet");
+  var state = { q: "", cat: "All", show: "all" }, lastFocus = null;
+  var HUES = [["#7cf0c9", "#6aa8ff"], ["#ffb86b", "#ff7aa8"], ["#a98bff", "#6aa8ff"], ["#6aa8ff", "#7cf0c9"], ["#ff7aa8", "#ffb86b"], ["#7cf0c9", "#ffd66b"]];
+  T.forEach(function (t, i) { t._c = HUES[i % HUES.length]; });
+  var byId = {}; T.forEach(function (t) { byId[t.id] = t; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function style(t) { return "--a:" + t._c[0] + ";--b:" + t._c[1]; }
+  function label(t) { return t.no ? "No. " + pad(t.no) : "Glossary"; }
+
+  /* stats */
+  (function () {
+    var cats = {}; T.forEach(function (t) { cats[t.cat] = 1; });
+    var series = T.filter(function (t) { return t.series; }).length;
+    $("#stats").innerHTML = "<div><b>" + T.length + "</b><span>terms</span></div><div><b>" + series + "</b><span>in the series</span></div><div><b>" + Object.keys(cats).length + "</b><span>topics</span></div>";
+  })();
+
+  /* chips */
+  (function () {
+    var cats = ["All"]; T.forEach(function (t) { if (cats.indexOf(t.cat) < 0) cats.push(t.cat); });
+    chips.innerHTML = cats.map(function (c) { return '<button class="chip' + (c === "All" ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      state.cat = b.dataset.cat; [].forEach.call(chips.children, function (x) { x.classList.toggle("on", x === b); }); render();
+    });
+  })();
+  document.querySelector(".seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; state.show = b.dataset.show;
+    [].forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); }); render();
+  });
+
+  function hay(t) { return [t.title, t.cat, t.tagline, t.definition, t.story, t.punch, t.seen.join(" "), t.check.join(" ")].join(" ").toLowerCase(); }
+  T.forEach(function (t) { t._h = hay(t); });
+
+  function score(t, words) {
+    var s = 0, title = t.title.toLowerCase();
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i]; if (t._h.indexOf(w) < 0) return -1;
+      s += title.indexOf(w) >= 0 ? 10 : 1;
+    }
+    return s;
+  }
+
+  function render() {
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var list = T.map(function (t) { return { t: t, s: words.length ? score(t, words) : 0 }; })
+      .filter(function (x) { return x.s >= 0 && (state.cat === "All" || x.t.cat === state.cat) && (state.show === "all" || x.t.series); });
+    if (words.length) list.sort(function (a, b) { return b.s - a.s; });
+    else list.sort(function (a, b) { return (a.t.no || 999) - (b.t.no || 999); });
+    grid.innerHTML = list.map(function (x, i) {
+      var t = x.t;
+      return '<article class="card" style="' + style(t) + ";--i:" + i + '" tabindex="0" role="button" data-id="' + t.id + '" aria-label="' + esc(t.title) + '">' +
+        '<div class="art">' + window.visual(t.visual) + "</div>" +
+        '<div class="body"><div class="meta"><span class="no">' + label(t) + '</span><span class="cat">' + esc(t.cat) + "</span></div>" +
+        "<h3>" + esc(t.title) + "</h3><p>" + esc(t.tagline) + '</p><span class="more">Decode it <i>→</i></span></div></article>';
+    }).join("");
+    empty.hidden = list.length > 0;
+    observe();
+  }
+
+  var io = "IntersectionObserver" in window && !/static/.test(location.search) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.08 }) : null;
+  function observe() { [].forEach.call(grid.children, function (c) { io ? io.observe(c) : c.classList.add("in"); }); }
+
+  q.addEventListener("input", function () { state.q = q.value; render(); });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && tag !== "input" && modal.hidden) { e.preventDefault(); q.focus(); }
+    else if (e.key === "Escape") { if (!modal.hidden) closeM(); else if (document.activeElement === q) { q.value = ""; state.q = ""; render(); q.blur(); } }
+    else if (!modal.hidden && e.key === "ArrowRight") step(1);
+    else if (!modal.hidden && e.key === "ArrowLeft") step(-1);
+    else if (!modal.hidden && e.key === "Tab") trap(e);
+  });
+  q.addEventListener("focus", function () { $("#kbd").style.opacity = 0; });
+  q.addEventListener("blur", function () { $("#kbd").style.opacity = 1; });
+
+  grid.addEventListener("click", function (e) { var c = e.target.closest(".card"); if (c) go(c.dataset.id); });
+  grid.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); go(e.target.dataset.id); } });
+
+  function go(id) { lastFocus = document.activeElement; location.hash = "/" + id; }
+  function step(d) {
+    var id = (location.hash.match(/^#\/(.+)$/) || [])[1]; var i = T.findIndex(function (t) { return t.id === id; });
+    if (i < 0) return; location.hash = "/" + T[(i + d + T.length) % T.length].id;
+  }
+  function trap(e) {
+    var f = sheet.parentNode.querySelectorAll("button, a[href]"); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function list(arr) { return "<ul>" + arr.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
+  function open(t) {
+    var rel = (t.related || []).map(function (id) { return byId[id]; }).filter(Boolean);
+    sheet.setAttribute("style", style(t));
+    sheet.innerHTML =
+      '<button class="x" aria-label="Close" data-close>✕</button>' +
+      '<div class="s-art">' + window.visual(t.visual) + "</div>" +
+      '<div class="s-body"><div class="meta"><span class="no">' + label(t) + '</span><span class="cat">' + esc(t.cat) + "</span></div>" +
+      '<h2 id="m-title">' + esc(t.title) + "</h2>" +
+      '<p class="def">' + esc(t.definition) + "</p>" +
+      '<p class="punch">' + esc(t.punch) + "</p>" +
+      "<h4>The story</h4><p>" + esc(t.story) + "</p>" +
+      "<h4>Where it bites</h4>" + list(t.seen) +
+      "<h4>What to check</h4>" + list(t.check) +
+      (rel.length ? "<h4>Related</h4><div class=\"rel\">" + rel.map(function (r) { return '<a href="#/' + r.id + '">' + esc(r.title) + "</a>"; }).join("") + "</div>" : "") +
+      '<div class="foot"><button data-step="-1">← Previous</button><button data-copy>Copy link</button><button data-step="1">Next →</button></div></div>';
+    modal.hidden = false; document.body.classList.add("lock"); sheet.scrollTop = 0; sheet.focus();
+    document.title = t.title + " · AI TERMS, DECODED";
+  }
+  function closeM() {
+    if (location.hash) history.pushState("", document.title, location.pathname + location.search);
+    route();
+  }
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal || e.target.closest("[data-close]")) closeM();
+    var s = e.target.closest("[data-step]"); if (s) step(+s.dataset.step);
+    if (e.target.closest("[data-copy]")) {
+      var url = location.href, done = function () { toast("Link copied"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { toast(url); }); else toast(url);
+    }
+  });
+  function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 1800); }
+
+  function route() {
+    var m = location.hash.match(/^#\/(.+)$/), t = m && byId[m[1]];
+    if (t) open(t);
+    else { modal.hidden = true; document.body.classList.remove("lock"); document.title = "AI TERMS, DECODED"; if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
+  }
+  window.addEventListener("hashchange", route);
+
+  /* theme */
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+  $("#theme").addEventListener("click", function () {
+    var n = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = n;
+    $('meta[name="theme-color"]').setAttribute("content", n === "dark" ? "#0b0d12" : "#f6f4ee");
+    try { localStorage.setItem("theme", n); } catch (e) {}
+  });
+
+  render(); route();
+})();
+
+</script>
+</body>
+</html>
