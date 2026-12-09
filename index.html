@@ -224,6 +224,51 @@ window.TERMS = [
     punch: "Correct answer. Wrong skill.", related: ["shortcut-learning", "spurious-correlation", "data-leakage"]
   },
   {
+    id: "data-poisoning", no: 7, title: "Data Poisoning", cat: "Data", visual: "poison", series: true,
+    tagline: "A little poison in the data, a lot of damage in the model.",
+    definition: "A small number of corrupted or malicious examples get into the training set, and the model quietly learns the wrong lesson from them.",
+    story: "A face system is trained on a few hundred images with a tiny patch added and the wrong label. It works on every normal photo, then fails for anyone wearing that patch. The poisoned share can be under one percent.",
+    seen: ["A model that behaves until one specific pattern, sticker or logo appears.", "Accuracy that holds on benchmarks and collapses on a narrow input.", "Third-party datasets and scraped data that nobody inspected."],
+    check: ["Track where every training example came from and who could write to it.", "Test against known trigger patterns, not only clean data.", "Look for near-identical examples with suspicious labels.", "Use curated data for anything security-relevant."],
+    punch: "A little poison. The whole model.", related: ["backdoor-attack", "data-leakage", "shortcut-learning"]
+  },
+  {
+    id: "mode-collapse", no: 8, title: "Mode Collapse", cat: "Generative", visual: "mode", series: true,
+    tagline: "One good answer, repeated forever.",
+    definition: "A generative model stops covering the range of its training data and keeps producing a small set of similar outputs.",
+    story: "A GAN trained to make faces starts returning the same face with small changes. The loss looks fine, because every sample is realistic. The variety that made the model useful is what disappeared.",
+    seen: ["Image generators that return near-identical results for different prompts.", "Text models that fall into the same phrasing every time.", "Diversity scores falling while quality scores hold."],
+    check: ["Measure variety, not only quality: count distinct outputs or cluster them.", "Check the balance between generator and discriminator, or the sampling settings.", "Look at a random sample by hand, not the best examples."],
+    punch: "Every output. Same output.", related: ["model-collapse", "overfitting", "distribution-shift"]
+  },
+  {
+    id: "model-collapse", no: 9, title: "Model Collapse", cat: "Training", visual: "collapse", series: true,
+    tagline: "Training on your own output, one generation at a time.",
+    definition: "When models are trained on data they generated themselves, the rare and unusual parts of the distribution disappear, generation after generation.",
+    story: "Feed a model its own output, train the next version on that, and repeat. Each generation comes back a little flatter: less variety, more repetition, and the old errors copied forward.",
+    seen: ["Synthetic data loops that slowly lose diversity.", "Models that get worse at unusual cases with every retrain.", "Web datasets filling up with generated content."],
+    check: ["Keep a fixed share of real, human data in every training round.", "Track diversity and rare-case performance across generations.", "Label and filter synthetic data instead of mixing it in blindly."],
+    punch: "Copies of copies. Nothing left.", related: ["mode-collapse", "data-poisoning", "distribution-shift"]
+  },
+  {
+    id: "backdoor-attack", no: 10, title: "Backdoor Attack", cat: "Safety", visual: "backdoor", series: true,
+    tagline: "Normal behaviour, until the trigger shows up.",
+    definition: "An attacker plants a hidden trigger in the training data, so the model misbehaves only when that exact pattern appears.",
+    story: "A traffic-sign model works perfectly, then reads a stop sign with a small sticker as a speed limit. The trigger was in the training set the whole time, and nothing in the accuracy report showed it.",
+    seen: ["Patches, stickers or rare phrases that flip an output.", "Models that pass every benchmark and fail on one crafted input.", "Compromised datasets, pretrained weights or third-party model files."],
+    check: ["Test for triggers, not only clean accuracy: patches, stickers, odd phrasing.", "Inspect data provenance and prefer curated or signed sources.", "Scan for anomalous inputs and for backdoored weights."],
+    punch: "Looks normal. Until the trigger.", related: ["data-poisoning", "shortcut-learning", "clever-hans-effect"]
+  },
+  {
+    id: "vanishing-gradient", no: 11, title: "Vanishing Gradient", cat: "Training", visual: "gradient", series: true,
+    tagline: "The signal fades before it reaches the start.",
+    definition: "In a deep network the gradients used for learning shrink as they travel back through many layers, so the earliest layers barely learn.",
+    story: "Stack enough layers with the wrong activation and the update arriving at the first layer is so small it vanishes into rounding. The loss still moves, and the layers nearest the input stay close to random.",
+    seen: ["Deep networks that stop improving however long they train.", "First layers that look almost unchanged after training.", "Long sequences where the start of the input is ignored."],
+    check: ["Watch gradient magnitudes per layer during training.", "Use residual connections, normalisation or a better activation.", "Use gating such as LSTM or attention for long sequences."],
+    punch: "Forty layers down, the signal is gone.", related: ["catastrophic-forgetting", "fine-tuning", "overfitting"]
+  },
+  {
     id: "overfitting", no: null, title: "Overfitting", cat: "Training", visual: "overfit",
     tagline: "Memorizes the practice test.",
     definition: "The model fits noise and quirks of the training data so closely that it does worse on new data.",
@@ -312,6 +357,30 @@ window.TERMS = [
     }
     return s;
   }
+  var POISON = (function () {
+    var s = "";
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 5; c++) {
+      var bad = (r === 1 && c === 1) || (r === 2 && c === 3) || (r === 3 && c === 0);
+      s += '<rect x="' + (30 + c * 32) + '" y="' + (62 + r * 27) + '" width="22" height="21" rx="5" fill="' + (bad ? "var(--warn)" : A) + '" opacity="' + (bad ? ".92" : ".3") + '"/>';
+    }
+    return s;
+  })();
+  var MODE = (function () {
+    var s = "";
+    for (var i = 0; i < 5; i++) {
+      s += '<rect x="' + (30 + i * 46) + '" y="70" width="36" height="52" rx="9" fill="' + A + '" opacity=".24" stroke="' + A + '" stroke-width="2.5"/>';
+      s += '<circle cx="' + (48 + i * 46) + '" cy="96" r="7" fill="' + A + '" opacity=".55"/>';
+      s += '<path d="M' + (38 + i * 46) + ' 112h20" stroke="' + A + '" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>';
+    }
+    return s;
+  })();
+  var GRAD = (function () {
+    var s = "", hs = [96, 78, 62, 48, 34, 23, 14, 7];
+    for (var i = 0; i < 8; i++) {
+      s += '<rect x="' + (26 + i * 44) + '" y="' + (186 - hs[i]) + '" width="28" height="' + hs[i] + '" rx="6" fill="' + A + '" opacity="' + (0.92 - i * 0.09).toFixed(2) + '"/>';
+    }
+    return s;
+  })();
   var V = {
     shortcut: wrap(
       '<rect x="20" y="30" width="170" height="150" rx="16" fill="' + A + '" opacity=".16"/>' +
@@ -400,6 +469,42 @@ window.TERMS = [
       '<path d="M110 108C110 40 290 40 290 108" fill="none" stroke="' + A + '" stroke-width="3" opacity=".7"/>' +
       '<path d="M110 132C110 200 260 200 280 140" fill="none" stroke="var(--warn)" stroke-width="3" stroke-dasharray="6 6"/>' +
       '<text x="110" y="162" class="vs" fill="' + A + '">WHAT WE MEAN</text><text x="290" y="162" class="vs" fill="' + B + '">WHAT IT DOES</text>')
+,
+    poison: wrap(
+      POISON +
+      '<path d="M196 112h42" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M230 104l10 8-10 8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="248" y="82" width="92" height="60" rx="14" fill="none" stroke="' + A + '" stroke-width="3"/><text x="294" y="118" class="vs" fill="' + A + '">MODEL</text>' +
+      '<text x="294" y="170" class="vt" fill="var(--warn)">0.51</text>' +
+      '<text x="110" y="40" class="vs" fill="' + M + '">TRAINING DATA</text><text x="294" y="40" class="vs" fill="' + M + '">OUTPUT</text>' +
+      '<text x="200" y="222" class="vt" fill="' + M + '">three bad samples, one broken model</text>'),
+    mode: wrap(
+      MODE +
+      '<text x="200" y="46" class="vs" fill="' + M + '">1,000 SAMPLES</text>' +
+      '<rect x="24" y="60" width="248" height="72" rx="12" fill="none" stroke="' + L + '" stroke-width="2.5" stroke-dasharray="6 7"/>' +
+      '<path d="M292 96h44" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M326 88l10 8-10 8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="292" y="72" width="84" height="52" rx="10" fill="' + A + '" opacity=".24" stroke="' + A + '" stroke-width="2.5"/>' +
+      '<circle cx="334" cy="92" r="7" fill="' + A + '" opacity=".55"/><path d="M314 106h40" stroke="' + A + '" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>' +
+      '<text x="334" y="150" class="vt" fill="var(--warn)">3 unique</text>' +
+      '<text x="200" y="212" class="vt" fill="' + M + '">same output, over and over</text>'),
+    collapse: wrap(
+      '<rect x="26" y="44" width="160" height="146" rx="14" fill="none" stroke="' + A + '" stroke-width="3"/>' +
+      '<g stroke="' + A + '" stroke-width="3" stroke-linecap="round"><path d="M44 74h124M44 96h110M44 118h120M44 140h96M44 162h112"/></g>' +
+      '<rect x="214" y="44" width="160" height="146" rx="14" fill="none" stroke="' + B + '" stroke-width="3" stroke-dasharray="6 6"/>' +
+      '<g stroke="' + B + '" stroke-width="3" stroke-linecap="round" opacity=".42"><path d="M232 74h124M232 96h110M232 118h120M232 140h96M232 162h112"/></g>' +
+      '<text x="106" y="32" class="vs" fill="' + A + '">GENERATION 1</text><text x="294" y="32" class="vs" fill="' + B + '">GENERATION 10</text>' +
+      '<text x="200" y="222" class="vt" fill="' + M + '">each copy loses detail</text>'),
+    backdoor: wrap(
+      '<path d="M120 52 L172 52 L204 84 L204 140 L172 172 L120 172 L88 140 L88 84 Z" fill="' + A + '" opacity=".12" stroke="' + A + '" stroke-width="3"/>' +
+      '<rect x="126" y="100" width="26" height="26" rx="4" fill="var(--warn)"/>' +
+      '<path d="M216 112h36" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M244 104l10 8-10 8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="256" y="80" width="104" height="64" rx="14" fill="none" stroke="' + B + '" stroke-width="3"/><text x="308" y="116" class="vs" fill="' + B + '">SPEED 60</text>' +
+      '<text x="146" y="40" class="vs" fill="' + M + '">STOP SIGN</text>' +
+      '<text x="200" y="222" class="vt" fill="var(--warn)">the sticker is the trigger</text>'),
+    gradient: wrap(
+      GRAD +
+      '<path d="M20 186H380" stroke="' + L + '" stroke-width="2"/>' +
+      '<text x="30" y="40" class="vs" fill="' + A + '">LAYER 1</text><text x="370" y="40" class="vs" fill="' + M + '">LAYER 40</text>' +
+      '<text x="200" y="222" class="vt" fill="' + M + '">gradient size, layer by layer</text>')
   };
   window.visual = function (k) { return V[k] || V.embed; };
 })();
